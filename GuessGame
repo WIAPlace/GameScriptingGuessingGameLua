@@ -1,0 +1,51 @@
+-- Guessing Game In Lua --
+
+function GuessGame()
+	local gameContinue = true
+	local gameWin = false
+	
+	while(gameContinue == true) do
+		local tries = 7
+		local guess = 0
+		local rand = tostring(math.random(1,100))
+
+		gameWin = false
+
+		print("Guess a number between 1 and 100.")
+
+		while tries > 0 do
+			print("What is your guess?")
+			guess = io.read()
+
+			if guess == nil then
+			guess = 0
+			print("nil")
+			end
+
+			if guess == rand then
+				print("Correct")
+				gameWin=true
+				tries = 0
+
+			else 
+				print("Wrong" .. rand)
+				tries = tries-1
+
+			end
+		end
+
+		if gameWin then
+			print("Congrats on winning")
+		else
+			print("Sorry but you didn't get it")
+		end
+
+		print("Would you like to play again? if so press Y.")
+		gameContinue=(io.read())
+		if gameContinue ~= "Y" and gameContinue ~= "y" then
+		gameContinue=false
+		end
+	end
+end
+
+GuessGame()
